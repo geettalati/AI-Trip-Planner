@@ -8,28 +8,20 @@ import Header from './components/custom/Header'
 import { GoogleOAuthProvider } from '@react-oauth/google'
 import ViewTrip from './pages/view-trip/[tripId]/viewTrip'
 import MyTrips from './components/custom/MyTrips'
+
 const router = createBrowserRouter([
-  {
-    path: '/',
-    element: <App />
-  },
-  {
-    path: '/create-trip',
-    element: <CreateTrip />
-  },
-  {
-    path: '/view-trip/:tripId',
-    element: <ViewTrip/>
-  }, {
-    path: '/my-trips',
-    element:<MyTrips/>
-  }
+  { path: '/', element: <App /> },
+  { path: '/create-trip', element: <CreateTrip /> },
+  { path: '/view-trip/:tripId', element: <ViewTrip /> },
+  { path: '/my-trips', element: <MyTrips /> }
 ])
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_OUTH_CLIENT_ID}>
+    {/* ✅ FIXED ENV VARIABLE NAME */}
+    <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_OAUTH_CLIENT_ID}>
       <Header />
-      <RouterProvider router={router}></RouterProvider>
+      <RouterProvider router={router} />
     </GoogleOAuthProvider>
   </StrictMode>
 )
